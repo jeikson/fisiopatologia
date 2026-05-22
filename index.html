@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Fisiopatología — Guía Interactiva</title><style>:root{--bg:#0a0f1f;--card:#111827;--card2:#1a2332;--a:#00d4aa;--a2:#7c5bf0;--t:#e8ecf5;--t2:#8892b0;--b:#4a9eff;--y:#f5c842;--o:#ff9f43}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}::selection{background:rgba(0,212,170,.25)}
+.topbar{background:linear-gradient(135deg,#0a1025,#14203a);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:8px}.topbar h1{font-size:17px;font-weight:800;background:linear-gradient(135deg,var(--a),#48dbfb);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.topbar .sub{font-size:10px;color:var(--t2);-webkit-text-fill-color:var(--t2)}
+.searchbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;color:var(--t);width:200px;font-size:12px;outline:none;transition:.3s}.searchbox:focus{border-color:var(--a);background:rgba(0,212,170,.05);width:240px}.searchbox::placeholder{color:var(--t2);opacity:.6}
+.nav{display:flex;gap:5px;padding:10px 20px;background:rgba(10,14,26,.95);border-bottom:1px solid rgba(255,255,255,.04);position:sticky;top:47px;z-index:99;overflow-x:auto}.nav-btn{padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:11px;transition:.2s;background:var(--card);color:var(--t2);white-space:nowrap;flex-shrink:0}.nav-btn:hover{background:var(--card2);transform:translateY(-1px)}.nav-btn.active{background:linear-gradient(135deg,var(--a),#00b894);color:#0a0e1a;box-shadow:0 2px 12px rgba(0,212,170,.2)}
+.main{max-width:1000px;margin:0 auto;padding:14px 18px 50px}.unit{display:none;animation:fadeIn .3s}.unit.active{display:block}@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.hero{background:linear-gradient(135deg,var(--card),#0e1729);border-radius:12px;padding:20px 24px;margin-bottom:14px;border:1px solid rgba(255,255,255,.05)}.hero h2{font-size:18px;font-weight:700;margin-bottom:5px}.hero h2 .c{color:var(--a)}.hero p{color:var(--t2);font-size:12px}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.badge{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:500}.b1{background:rgba(0,212,170,.12);color:var(--a)}.b2{background:rgba(74,158,255,.12);color:var(--b)}.b3{background:rgba(124,91,240,.12);color:var(--a2)}
+.secc{background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,255,255,.04);overflow:hidden}.sech{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:pointer;user-select:none;transition:.15s;font-size:13px;font-weight:600}.sech:hover{background:rgba(255,255,255,.02)}.sech .arrow{font-size:10px;transition:.2s;width:16px;text-align:center;color:var(--a);flex-shrink:0}.sech .arrow.o{transform:rotate(90deg)}.sech .num{color:var(--a);font-weight:700;min-width:30px;font-size:12px}.secb{display:none;padding:0 16px 14px;border-top:1px solid rgba(255,255,255,.04);padding-top:10px}.secb.open{display:block}
+.stitle{padding:6px 10px;font-size:12px;font-weight:600;color:var(--t);background:var(--card2);border-radius:6px;margin:8px 0 6px;display:flex;align-items:center;gap:6px;border-left:3px solid var(--a)}.stitle.purple{border-left-color:var(--a2)}.stitle.orange{border-left-color:var(--o)}.cbody{padding:2px 6px}.cbody p{font-size:12px;line-height:1.65;color:var(--t2);margin-bottom:6px}.cbody ul{list-style:none;padding:0 4px}.cbody ul li{font-size:12px;color:var(--t2);padding:3px 0 3px 18px;position:relative;line-height:1.5}.cbody ul li::before{content:"▸";position:absolute;left:2px;color:var(--a);font-weight:700}
+.tbl{overflow-x:auto;margin:6px 0;border-radius:6px;font-size:11px}.tbl table{width:100%;border-collapse:collapse}.tbl th{background:var(--card2);color:var(--a);padding:6px 10px;text-align:left;font-weight:600;border-bottom:1px solid rgba(0,212,170,.15);white-space:nowrap;font-size:11px}.tbl td{padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2);vertical-align:top}.tbl tr:hover td{background:rgba(0,212,170,.03)}a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.gitem{padding:8px 10px;background:var(--card2);border-radius:6px;border:1px solid rgba(255,255,255,.04)}.gitem .gl{color:var(--a);font-size:11px;font-weight:600;margin-bottom:2px}.gitem .gv{color:var(--t2);font-size:11px;line-height:1.4}.dia{display:flex;flex-direction:column;gap:4px;padding:8px 0}.dstep{display:flex;align-items:flex-start;gap:8px;padding:6px 10px;background:var(--card2);border-radius:6px;font-size:11px;color:var(--t2);line-height:1.45}.dstep .arr{color:var(--a);font-weight:700;min-width:20px}
+.pwrap{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-radius:12px;border:1px solid rgba(255,255,255,.04);margin:14px 0 6px}.pbar{flex:1;display:flex;gap:3px}.pdot{height:4px;border-radius:2px;flex:1;background:var(--card2);transition:.3s}.pdot.a{background:linear-gradient(90deg,var(--a),var(--b))}.nava{display:flex;gap:5px}.navb{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:var(--card2);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.15s}.navb:hover{background:var(--a);color:#0a0e1a;border-color:var(--a)}.st{position:fixed;bottom:20px;right:20px;width:36px;height:36px;border-radius:50%;background:var(--a);color:#0a0e1a;border:none;cursor:pointer;font-size:18px;opacity:0;transition:.3s;pointer-events:none;z-index:50;box-shadow:0 3px 12px rgba(0,212,170,.3)}.st.v{opacity:1;pointer-events:auto}
+@media(max-width:768px){.topbar{padding:10px 14px}.searchbox{width:100%}.searchbox:focus{width:100%}.nav{top:42px;padding:8px 12px}.main{padding:10px 12px}.hero{padding:14px 16px}.hero h2{font-size:15px}.sech{padding:10px 12px;font-size:12px}.grid2{grid-template-columns:1fr}}</style></head>
+<body><div class="topbar"><div><h1>🧬 Fisiopatología</h1><div class="sub">Guía interactiva de estudio • 11 unidades</div></div><input class="searchbox" id="s" placeholder="🔍 Buscar..." oninput="su(this.value)"></div>
+<div class="nav" id="nav"><button class="nav-btn active" onclick="x(0)"><b>U1</b> Estructura y organización general …</button><button class="nav-btn" onclick="x(1)"><b>U2</b> Proceso de desarrollo de la enferm…</button><button class="nav-btn" onclick="x(2)"><b>U3</b> Sistema inmunitario y sus trastorn…</button><button class="nav-btn" onclick="x(3)"><b>U4</b> Infección y enfermedades infeccios…</button><button class="nav-btn" onclick="x(4)"><b>U5</b> Desarrollo tumoral y cáncer</button><button class="nav-btn" onclick="x(5)"><b>U6</b> Fisiopatología del aparato respira…</button><button class="nav-btn" onclick="x(6)"><b>U7</b> Sistema nervioso y órganos de los …</button><button class="nav-btn" onclick="x(7)"><b>U8</b> Fisiopatología del aparato digesti…</button><button class="nav-btn" onclick="x(8)"><b>U9</b> Fisiopatología del sistema urinari…</button><button class="nav-btn" onclick="x(9)"><b>U10</b> Sistema cardiocirculatorio</button><button class="nav-btn" onclick="x(10)"><b>U11</b> Trastornos endocrino-metabólicos</button><button class="nav-btn" onclick="x(11)"><b>📝</b> Cuestionario</button><button class="nav-btn" onclick="x(12)"><b>📚</b> Directos</button></div><div class="main" id="m"><div class="unit active" id="u0"><div class="hero"><h2>🧫 <span class="c">U1:</span> Estructura y organización general del organismo</h2><p>Niveles de organización, célula, tejidos, homeostasis y bases anatomofisiológicas.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 6 temas</span><span class="badge b3">🧫 U1</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">1.1</span>Organización del cuerpo humano</div><div class="secb"><div class="stitle purple">📌 Niveles de organización</div>
+<div class="cbody">
+<div class="dia">
+<div class="dstep"><span class="arr">→</span>Nivel químico: bioelementos y biomoléculas que forman las estructuras celulares.</div>
+<div class="dstep"><span class="arr">→</span>Nivel celular: unidad estructural y funcional de los seres vivos.</div>
+<div class="dstep"><span class="arr">→</span>Nivel tisular: agrupaciones celulares especializadas con una función común.</div>
+<div class="dstep"><span class="arr">→</span>Órganos, aparatos y sistemas: integración funcional para mantener la vida.</div>
+<div class="dstep"><span class="arr">→</span>Organismo completo: resultado coordinado de todos los sistemas.</div>
+</div>
+</div><div class="stitle"> Conceptos base</div>
+<div class="cbody">
+<ul>
+<li>La anatomía estudia la estructura; la fisiología estudia la función.</li>
+<li>La fisiopatología relaciona las alteraciones estructurales y funcionales con la enfermedad.</li>
+<li>La homeostasis es el mantenimiento de condiciones internas relativamente constantes.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">1.2</span>La célula como unidad funcional</div><div class="secb"><div class="stitle purple">📋 Estructuras celulares clave</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Membrana plasmática</div><div class="gv">Delimita la célula, regula el intercambio y permite comunicación celular.</div></div>
+<div class="gitem"><div class="gl">Núcleo</div><div class="gv">Contiene el material genético y dirige la actividad celular.</div></div>
+<div class="gitem"><div class="gl">Mitocondrias</div><div class="gv">Producen ATP mediante respiración celular.</div></div>
+<div class="gitem"><div class="gl">Retículo y Golgi</div><div class="gv">Sintetizan, modifican y transportan proteínas y lípidos.</div></div>
+</div>
+</div><div class="stitle"> Funciones celulares</div>
+<div class="cbody">
+<ul>
+<li>Nutrición, relación, reproducción, diferenciación y apoptosis.</li>
+<li>La lesión celular aparece cuando el estímulo supera la capacidad de adaptación.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">1.3</span>Tejidos y equilibrio interno</div><div class="secb"><div class="stitle purple">📊 Tipos de tejidos</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Tejido</th>
+<th>Función principal</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td>Epitelial</td>
+<td>Protección, absorción, secreción</td>
+<td>Piel, mucosas, glándulas</td>
+</tr>
+<tr>
+<td>Conectivo</td>
+<td>Soporte, defensa, reserva</td>
+<td>Hueso, cartílago, sangre, adiposo</td>
+</tr>
+<tr>
+<td>Muscular</td>
+<td>Contracción y movimiento</td>
+<td>Esquelético, cardíaco, liso</td>
+</tr>
+<tr>
+<td>Nervioso</td>
+<td>Recepción y transmisión de señales</td>
+<td>Neuronas y neuroglía</td>
+</tr>
+</table></div>
+</div><div class="stitle"> Homeostasis</div>
+<div class="cbody">
+<ul>
+<li>Depende de sistemas de regulación, receptores, centros integradores y efectores.</li>
+<li>Los mecanismos de retroalimentación negativa corrigen desviaciones del equilibrio.</li>
+</ul>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U1 Reconocimiento de la estructura y organización general de</td>
+<td>3.8 MB</td>
+<td><a href="assets/docs/U1_Reconocimiento_de_la_estructura_y_organización_general_de.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U1 Reconocimiento de la estructura y organización general de</td>
+<td>4.85 MB</td>
+<td><a href="assets/docs/U1_Reconocimiento_de_la_estructura_y_organización_general_de_2.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U1 Resumen La célula</td>
+<td>40.99 MB</td>
+<td><a href="assets/docs/U1_RESUMEN_La_célula.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U1 Resumen Reconocimiento de la estructura y organización ge</td>
+<td>0.12 MB</td>
+<td><a href="assets/docs/U1_RESUMEN_Reconocimiento_de_la_estructura_y_organización_ge.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U1</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Fisiopatología = estudio de cómo una alteración funcional o estructural produce enfermedad.</li><li style="font-size:12px;color:var(--y);font-weight:500">La célula es la unidad básica y sus orgánulos sostienen metabolismo, síntesis y comunicación.</li><li style="font-size:12px;color:var(--y);font-weight:500">La homeostasis mantiene el medio interno; su pérdida favorece la enfermedad.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U1/13</span><div class="nava"><button class="navb" onclick="xma(-1,12)">‹</button><button class="navb" onclick="xmi(1,12)">›</button></div></div></div><div class="unit" id="u1"><div class="hero"><h2>🩺 <span class="c">U2:</span> Proceso de desarrollo de la enfermedad</h2><p>Salud, enfermedad, lesión celular, fases, signos, síntomas, diagnóstico y tratamiento.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 6 temas</span><span class="badge b3">🩺 U2</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">2.1</span>Salud, enfermedad y patogenia</div><div class="secb"><div class="stitle"> Conceptos esenciales</div>
+<div class="cbody">
+<ul>
+<li>La enfermedad es una alteración del estado fisiológico que rompe el equilibrio del organismo.</li>
+<li>La etiología estudia las causas; la patogenia explica cómo se desarrolla el proceso.</li>
+<li>La clínica reúne signos, síntomas y evolución del paciente.</li>
+</ul>
+</div><div class="stitle purple">📌 Curso de la enfermedad</div>
+<div class="cbody">
+<div class="dia">
+<div class="dstep"><span class="arr">→</span>Periodo de latencia o incubación: no siempre hay manifestaciones evidentes.</div>
+<div class="dstep"><span class="arr">→</span>Periodo prodrómico: síntomas generales e inespecíficos.</div>
+<div class="dstep"><span class="arr">→</span>Periodo clínico: aparecen signos y síntomas característicos.</div>
+<div class="dstep"><span class="arr">→</span>Resolución, cronicidad, complicación o muerte.</div>
+</div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">2.2</span>Lesión y adaptación celular</div><div class="secb"><div class="stitle purple">📊 Respuesta celular</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Respuesta</th>
+<th>Descripción</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td>Hipertrofia</td>
+<td>Aumento del tamaño celular</td>
+<td>Músculo por sobrecarga</td>
+</tr>
+<tr>
+<td>Hiperplasia</td>
+<td>Aumento del número de células</td>
+<td>Epitelio estimulado hormonalmente</td>
+</tr>
+<tr>
+<td>Atrofia</td>
+<td>Disminución del tamaño o función</td>
+<td>Desuso, isquemia</td>
+</tr>
+<tr>
+<td>Metaplasia</td>
+<td>Cambio reversible de un tipo celular por otro</td>
+<td>Epitelio respiratorio irritado</td>
+</tr>
+</table></div>
+</div><div class="stitle"> Lesión irreversible</div>
+<div class="cbody">
+<ul>
+<li>Si el daño supera la capacidad adaptativa aparece necrosis o apoptosis.</li>
+<li>La necrosis suele asociarse a inflamación; la apoptosis es muerte celular programada.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">2.3</span>Diagnóstico y tratamiento</div><div class="secb"><div class="stitle purple">📋 Lenguaje clínico</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Signo</div><div class="gv">Manifestación objetiva observable o medible.</div></div>
+<div class="gitem"><div class="gl">Síntoma</div><div class="gv">Manifestación subjetiva referida por el paciente.</div></div>
+<div class="gitem"><div class="gl">Síndrome</div><div class="gv">Conjunto de signos y síntomas relacionados.</div></div>
+<div class="gitem"><div class="gl">Pronóstico</div><div class="gv">Predicción de evolución probable de la enfermedad.</div></div>
+</div>
+</div><div class="stitle"> Abordaje terapéutico</div>
+<div class="cbody">
+<ul>
+<li>Puede ser etiológico, sintomático, preventivo, paliativo o rehabilitador.</li>
+<li>El diagnóstico integra anamnesis, exploración física, pruebas complementarias y juicio clínico.</li>
+</ul>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U2 Identificación del proceso de desarrollo de enfermedad</td>
+<td>1.67 MB</td>
+<td><a href="assets/docs/U2_Identificación_del_proceso_de_desarrollo_de_enfermedad.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U2 Identificación del proceso de desarrollo de la enfermedad</td>
+<td>1.98 MB</td>
+<td><a href="assets/docs/U2_Identificación_del_proceso_de_desarrollo_de_la_enfermedad.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U2 Resumen Fases de la enfermedad. Signos y síntomas</td>
+<td>10.71 MB</td>
+<td><a href="assets/docs/U2_RESUMEN_Fases_de_la_enfermedad._Signos_y_síntomas.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U2 Resumen Identificación del proceso de desarrollo de la en</td>
+<td>0.1 MB</td>
+<td><a href="assets/docs/U2_RESUMEN_Identificación_del_proceso_de_desarrollo_de_la_en.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U2</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Etiología = causa; patogenia = mecanismo de desarrollo; clínica = manifestaciones.</li><li style="font-size:12px;color:var(--y);font-weight:500">La lesión celular puede ser reversible o irreversible según intensidad y duración del estímulo.</li><li style="font-size:12px;color:var(--y);font-weight:500">Signos son objetivos; síntomas son subjetivos.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U2/13</span><div class="nava"><button class="navb" onclick="xma(0,12)">‹</button><button class="navb" onclick="xmi(2,12)">›</button></div></div></div><div class="unit" id="u2"><div class="hero"><h2>🛡️ <span class="c">U3:</span> Sistema inmunitario y sus trastornos</h2><p>Inmunidad innata y adaptativa, células inmunológicas, HLA, hipersensibilidad y autoinmunidad.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 5 temas</span><span class="badge b3">🛡️ U3</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">3.1</span>Defensas del organismo</div><div class="secb"><div class="stitle purple">📊 Inmunidad innata y adaptativa</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Tipo</th>
+<th>Características</th>
+<th>Componentes</th>
+</tr>
+<tr>
+<td>Innata</td>
+<td>Rápida, inespecífica, sin memoria</td>
+<td>Barreras, fagocitos, complemento, inflamación</td>
+</tr>
+<tr>
+<td>Adaptativa</td>
+<td>Específica, más lenta, con memoria</td>
+<td>Linfocitos B, linfocitos T, anticuerpos</td>
+</tr>
+</table></div>
+</div><div class="stitle"> Células principales</div>
+<div class="cbody">
+<ul>
+<li>Neutrófilos: fagocitosis en infecciones bacterianas agudas.</li>
+<li>Macrófagos: fagocitosis, presentación antigénica y secreción de mediadores.</li>
+<li>Linfocitos B: producción de anticuerpos.</li>
+<li>Linfocitos T: coordinación y citotoxicidad celular.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">3.2</span>Antígenos, anticuerpos y HLA</div><div class="secb"><div class="stitle"> Respuesta específica</div>
+<div class="cbody">
+<ul>
+<li>Un antígeno es una sustancia capaz de desencadenar respuesta inmunitaria.</li>
+<li>Los anticuerpos reconocen antígenos y facilitan neutralización, opsonización o activación del complemento.</li>
+<li>El complejo mayor de histocompatibilidad participa en la presentación antigénica.</li>
+</ul>
+</div><div class="stitle purple">📋 Inmunoglobulinas</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">IgG</div><div class="gv">Más abundante en plasma; atraviesa placenta.</div></div>
+<div class="gitem"><div class="gl">IgM</div><div class="gv">Primera respuesta humoral; forma pentamérica.</div></div>
+<div class="gitem"><div class="gl">IgA</div><div class="gv">Defensa en mucosas y secreciones.</div></div>
+<div class="gitem"><div class="gl">IgE</div><div class="gv">Alergia y defensa frente a parásitos.</div></div>
+</div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">3.3</span>Trastornos inmunitarios</div><div class="secb"><div class="stitle purple">📊 Alteraciones</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Trastorno</th>
+<th>Idea clave</th>
+<th>Ejemplo</th>
+</tr>
+<tr>
+<td>Hipersensibilidad</td>
+<td>Respuesta exagerada que produce daño</td>
+<td>Alergia, anafilaxia</td>
+</tr>
+<tr>
+<td>Autoinmunidad</td>
+<td>Respuesta contra antígenos propios</td>
+<td>Lupus, artritis reumatoide</td>
+</tr>
+<tr>
+<td>Inmunodeficiencia</td>
+<td>Respuesta insuficiente</td>
+<td>VIH, déficits congénitos</td>
+</tr>
+<tr>
+<td>Rechazo</td>
+<td>Respuesta contra tejido trasplantado</td>
+<td>Rechazo de injerto</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U3 Células del sistema inmunológico 1</td>
+<td>1.17 MB</td>
+<td><a href="assets/docs/U3_Células_del_sistema_inmunológico_1.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U3 Reconocimiento de los trastornos del sistema inmunitario</td>
+<td>1.93 MB</td>
+<td><a href="assets/docs/U3_Reconocimiento_de_los_trastornos_del_sistema_inmunitario.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U3 Reconocimiento de los trastornos del sistema inmunitario</td>
+<td>1.99 MB</td>
+<td><a href="assets/docs/U3_Reconocimiento_de_los_trastornos_del_sistema_inmunitario_2.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U3 Resumen El complejo mayor de histocompatibilidad</td>
+<td>8.04 MB</td>
+<td><a href="assets/docs/U3_RESUMEN_El_complejo_mayor_de_histocompatibilidad.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U3 Resumen Reconocimiento de los trastornos del sistema inmu</td>
+<td>0.1 MB</td>
+<td><a href="assets/docs/U3_RESUMEN_Reconocimiento_de_los_trastornos_del_sistema_inmu.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U3</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Inmunidad innata: rápida e inespecífica; adaptativa: específica y con memoria.</li><li style="font-size:12px;color:var(--y);font-weight:500">Anticuerpos e HLA son claves en reconocimiento y presentación antigénica.</li><li style="font-size:12px;color:var(--y);font-weight:500">Hipersensibilidad, autoinmunidad e inmunodeficiencia son grandes patrones de alteración inmunitaria.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U3/13</span><div class="nava"><button class="navb" onclick="xma(1,12)">‹</button><button class="navb" onclick="xmi(3,12)">›</button></div></div></div><div class="unit" id="u3"><div class="hero"><h2>🦠 <span class="c">U4:</span> Infección y enfermedades infecciosas</h2><p>Agentes infecciosos, cadena epidemiológica, respuesta inflamatoria, COVID-19 y tratamiento.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 6 temas</span><span class="badge b3">🦠 U4</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">4.1</span>Proceso infeccioso</div><div class="secb"><div class="stitle purple">📌 Cadena infecciosa</div>
+<div class="cbody">
+<div class="dia">
+<div class="dstep"><span class="arr">→</span>Agente infeccioso: bacteria, virus, hongo, parásito o prión.</div>
+<div class="dstep"><span class="arr">→</span>Reservorio y fuente de infección.</div>
+<div class="dstep"><span class="arr">→</span>Puerta de salida, vía de transmisión y puerta de entrada.</div>
+<div class="dstep"><span class="arr">→</span>Huésped susceptible condicionado por edad, inmunidad y comorbilidades.</div>
+</div>
+</div><div class="stitle"> Colonización vs infección</div>
+<div class="cbody">
+<ul>
+<li>Colonización: presencia de microorganismos sin daño evidente.</li>
+<li>Infección: multiplicación del agente con respuesta del huésped y posible lesión.</li>
+<li>Enfermedad infecciosa: infección con manifestaciones clínicas.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">4.2</span>Inflamación y respuesta sistémica</div><div class="secb"><div class="stitle purple">📋 Inflamación</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Rubor</div><div class="gv">Aumento del flujo sanguíneo local.</div></div>
+<div class="gitem"><div class="gl">Calor</div><div class="gv">Vasodilatación y metabolismo local.</div></div>
+<div class="gitem"><div class="gl">Tumor</div><div class="gv">Edema por aumento de permeabilidad.</div></div>
+<div class="gitem"><div class="gl">Dolor</div><div class="gv">Mediadores químicos y presión tisular.</div></div>
+</div>
+</div><div class="stitle"> Evolución</div>
+<div class="cbody">
+<ul>
+<li>La infección puede ser local, sistémica, aguda, crónica, oportunista o nosocomial.</li>
+<li>La sepsis es una respuesta sistémica desregulada frente a la infección.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">4.3</span>Tratamiento y prevención</div><div class="secb"><div class="stitle"> Medidas terapéuticas</div>
+<div class="cbody">
+<ul>
+<li>Antibióticos para bacterias, antivirales para virus, antifúngicos para hongos y antiparasitarios según agente.</li>
+<li>El uso racional evita resistencias y selecciona el tratamiento según sospecha clínica, cultivo y antibiograma.</li>
+<li>La prevención combina vacunación, higiene, aislamiento, esterilización y control epidemiológico.</li>
+</ul>
+</div><div class="stitle"> COVID-19</div>
+<div class="cbody">
+<ul>
+<li>SARS-CoV-2 entra por vías respiratorias y puede producir respuesta inflamatoria sistémica.</li>
+<li>Sus manifestaciones combinan daño respiratorio, alteraciones inmunes y complicaciones vasculares.</li>
+</ul>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U4 La infección. Principales enfermedades infecciosas</td>
+<td>2.11 MB</td>
+<td><a href="assets/docs/U4_La_infección._Principales_enfermedades_infecciosas.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U4 La infección. Principales enfermedades infecciosas 1</td>
+<td>3.0 MB</td>
+<td><a href="assets/docs/U4_La_infección._Principales_enfermedades_infecciosas_1.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U4 Resumen La infección. Principales enfermedades infecciosa</td>
+<td>0.11 MB</td>
+<td><a href="assets/docs/U4_RESUMEN_La_infección._Principales_enfermedades_infecciosa.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U4 Resumen Mecanismos moleculares de la COVID19</td>
+<td>5.56 MB</td>
+<td><a href="assets/docs/U4_RESUMEN_Mecanismos_moleculares_de_la_COVID19.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U4</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">No toda colonización implica enfermedad; infección exige multiplicación y respuesta del huésped.</li><li style="font-size:12px;color:var(--y);font-weight:500">La cadena epidemiológica permite identificar puntos de prevención.</li><li style="font-size:12px;color:var(--y);font-weight:500">El tratamiento antimicrobiano debe ajustarse al agente y evitar resistencias.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U4/13</span><div class="nava"><button class="navb" onclick="xma(2,12)">‹</button><button class="navb" onclick="xmi(4,12)">›</button></div></div></div><div class="unit" id="u4"><div class="hero"><h2>🎗️ <span class="c">U5:</span> Desarrollo tumoral y cáncer</h2><p>Neoplasias, benignidad y malignidad, carcinogénesis, gradación, metástasis y tratamiento.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 6 temas</span><span class="badge b3">🎗️ U5</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">5.1</span>Neoplasias y crecimiento tumoral</div><div class="secb"><div class="stitle"> Conceptos</div>
+<div class="cbody">
+<ul>
+<li>Una neoplasia es una proliferación celular anormal, autónoma y persistente.</li>
+<li>Tumor benigno: crecimiento localizado, bien delimitado, sin invasión ni metástasis.</li>
+<li>Tumor maligno: invade tejidos, puede metastatizar y comprometer la vida.</li>
+</ul>
+</div><div class="stitle purple">📊 Diferencias principales</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Criterio</th>
+<th>Benigno</th>
+<th>Maligno</th>
+</tr>
+<tr>
+<td>Crecimiento</td>
+<td>Lento y expansivo</td>
+<td>Rápido e infiltrativo</td>
+</tr>
+<tr>
+<td>Diferenciación</td>
+<td>Bien diferenciado</td>
+<td>Variable o anaplásico</td>
+</tr>
+<tr>
+<td>Metástasis</td>
+<td>No</td>
+<td>Puede presentarse</td>
+</tr>
+<tr>
+<td>Recidiva</td>
+<td>Menos frecuente</td>
+<td>Más frecuente</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">5.2</span>Carcinogénesis</div><div class="secb"><div class="stitle purple">📌 Bases moleculares</div>
+<div class="cbody">
+<div class="dia">
+<div class="dstep"><span class="arr">→</span>Iniciación: daño genético inicial.</div>
+<div class="dstep"><span class="arr">→</span>Promoción: expansión de células alteradas.</div>
+<div class="dstep"><span class="arr">→</span>Progresión: acumulación de mutaciones, invasión y agresividad.</div>
+</div>
+</div><div class="stitle purple">📋 Genes implicados</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Protooncogenes</div><div class="gv">Estimulan crecimiento normal; al mutar pueden volverse oncogenes.</div></div>
+<div class="gitem"><div class="gl">Genes supresores</div><div class="gv">Frenan proliferación o inducen reparación/apoptosis.</div></div>
+<div class="gitem"><div class="gl">Genes reparadores</div><div class="gv">Corrigen errores del ADN; su fallo aumenta mutaciones.</div></div>
+<div class="gitem"><div class="gl">Angiogénesis</div><div class="gv">Formación de vasos para nutrir el tumor.</div></div>
+</div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">5.3</span>Grado, estadio y tratamiento</div><div class="secb"><div class="stitle"> Clasificación</div>
+<div class="cbody">
+<ul>
+<li>El grado valora diferenciación celular y agresividad microscópica.</li>
+<li>El estadio valora extensión anatómica mediante sistemas como TNM.</li>
+<li>La metástasis ocurre por vía linfática, sanguínea o siembra en cavidades.</li>
+</ul>
+</div><div class="stitle"> Tratamiento</div>
+<div class="cbody">
+<ul>
+<li>Cirugía, radioterapia, quimioterapia, hormonoterapia, inmunoterapia y terapias dirigidas.</li>
+<li>La elección depende del tipo tumoral, estadio, estado general y biomarcadores.</li>
+</ul>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U5 Gradación de Tumores</td>
+<td>1.31 MB</td>
+<td><a href="assets/docs/U5_Gradación_de_Tumores.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U5 Identificación del proceso de desarrollo tumoral</td>
+<td>2.48 MB</td>
+<td><a href="assets/docs/U5_Identificación_del_proceso_de_desarrollo_tumoral.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U5 Identificación del proceso de desarrollo tumoral 1</td>
+<td>2.44 MB</td>
+<td><a href="assets/docs/U5_Identificación_del_proceso_de_desarrollo_tumoral_1.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U5 Resumen El cáncer</td>
+<td>15.79 MB</td>
+<td><a href="assets/docs/U5_RESUMEN_El_cáncer.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U5 Resumen Identificación del proceso de desarrollo tumoral</td>
+<td>0.11 MB</td>
+<td><a href="assets/docs/U5_RESUMEN_Identificación_del_proceso_de_desarrollo_tumoral.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U5</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Benigno no invade ni metastatiza; maligno invade y puede diseminarse.</li><li style="font-size:12px;color:var(--y);font-weight:500">Cáncer aparece por acumulación de alteraciones genéticas y fallos de control celular.</li><li style="font-size:12px;color:var(--y);font-weight:500">Grado describe agresividad microscópica; estadio describe extensión.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U5/13</span><div class="nava"><button class="navb" onclick="xma(3,12)">‹</button><button class="navb" onclick="xmi(5,12)">›</button></div></div></div><div class="unit" id="u5"><div class="hero"><h2>🫁 <span class="c">U6:</span> Fisiopatología del aparato respiratorio</h2><p>Ventilación, intercambio gaseoso, insuficiencia respiratoria, EPOC, asma y patologías respiratorias.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 4 temas</span><span class="badge b3">🫁 U6</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">6.1</span>Fisiología respiratoria</div><div class="secb"><div class="stitle purple">📌 Proceso respiratorio</div>
+<div class="cbody">
+<div class="dia">
+<div class="dstep"><span class="arr">→</span>Ventilación: entrada y salida de aire.</div>
+<div class="dstep"><span class="arr">→</span>Difusión alveolocapilar: intercambio de O2 y CO2.</div>
+<div class="dstep"><span class="arr">→</span>Perfusión: flujo sanguíneo pulmonar.</div>
+<div class="dstep"><span class="arr">→</span>Transporte sanguíneo de gases y regulación por centros respiratorios.</div>
+</div>
+</div><div class="stitle"> Conceptos funcionales</div>
+<div class="cbody">
+<ul>
+<li>La relación ventilación/perfusión es esencial para oxigenación adecuada.</li>
+<li>Hipoxemia es disminución de O2 en sangre; hipoxia es déficit de O2 tisular.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">6.2</span>Alteraciones ventilatorias</div><div class="secb"><div class="stitle purple">📊 Patrones</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Patrón</th>
+<th>Mecanismo</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td>Obstructivo</td>
+<td>Dificultad para expulsar aire</td>
+<td>Asma, EPOC</td>
+</tr>
+<tr>
+<td>Restrictivo</td>
+<td>Disminución de expansión pulmonar</td>
+<td>Fibrosis, deformidades torácicas</td>
+</tr>
+<tr>
+<td>Vascular</td>
+<td>Alteración de perfusión</td>
+<td>Embolia pulmonar</td>
+</tr>
+<tr>
+<td>Intercambio</td>
+<td>Daño alveolocapilar</td>
+<td>Edema, neumonía</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">6.3</span>Patologías frecuentes</div><div class="secb"><div class="stitle purple">📋 Asma y EPOC</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Asma</div><div class="gv">Inflamación crónica, hiperreactividad bronquial y broncoconstricción reversible.</div></div>
+<div class="gitem"><div class="gl">EPOC</div><div class="gv">Limitación crónica al flujo aéreo, asociada con tabaco y daño irreversible.</div></div>
+<div class="gitem"><div class="gl">Neumonía</div><div class="gv">Infección del parénquima pulmonar con exudado alveolar.</div></div>
+<div class="gitem"><div class="gl">Insuficiencia respiratoria</div><div class="gv">Fracaso para mantener oxigenación y/o eliminación de CO2.</div></div>
+</div>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U6 Fisiopatología del aparato respiratorio</td>
+<td>1.79 MB</td>
+<td><a href="assets/docs/U6_Fisiopatología_del_aparato_respiratorio.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U6 Fisiopatología del aparato respiratorio 1</td>
+<td>1.43 MB</td>
+<td><a href="assets/docs/U6_Fisiopatología_del_aparato_respiratorio_1.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U6 Resumen Fisiología de la respiración</td>
+<td>3.45 MB</td>
+<td><a href="assets/docs/U6_RESUMEN_Fisiología_de_la_respiración.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U6 Resumen Fisiopatología del aparato respiratorio</td>
+<td>0.1 MB</td>
+<td><a href="assets/docs/U6_RESUMEN_Fisiopatología_del_aparato_respiratorio.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U6</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Ventilación, difusión y perfusión deben coordinarse para oxigenar la sangre.</li><li style="font-size:12px;color:var(--y);font-weight:500">Obstructivo = dificultad para sacar aire; restrictivo = dificultad para expandir el pulmón.</li><li style="font-size:12px;color:var(--y);font-weight:500">Insuficiencia respiratoria puede ser hipoxémica, hipercápnica o mixta.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U6/13</span><div class="nava"><button class="navb" onclick="xma(4,12)">‹</button><button class="navb" onclick="xmi(6,12)">›</button></div></div></div><div class="unit" id="u6"><div class="hero"><h2>🧠 <span class="c">U7:</span> Sistema nervioso y órganos de los sentidos</h2><p>Neurona, sinapsis, SNC/SNP, alteraciones neurológicas y fisiopatología sensorial.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 4 temas</span><span class="badge b3">🧠 U7</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">7.1</span>Organización nerviosa</div><div class="secb"><div class="stitle"> Estructuras</div>
+<div class="cbody">
+<ul>
+<li>El sistema nervioso central incluye encéfalo y médula espinal.</li>
+<li>El sistema nervioso periférico conecta receptores, músculos y vísceras con el SNC.</li>
+<li>La neurona transmite impulsos; la glía sostiene, nutre y protege.</li>
+</ul>
+</div><div class="stitle"> Sinapsis</div>
+<div class="cbody">
+<ul>
+<li>La transmisión sináptica usa neurotransmisores y receptores específicos.</li>
+<li>Alteraciones de neurotransmisión pueden generar trastornos motores, cognitivos o sensitivos.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">7.2</span>Trastornos neurológicos</div><div class="secb"><div class="stitle purple">📊 Patrones de lesión</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Alteración</th>
+<th>Mecanismo</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td>Vascular</td>
+<td>Interrupción del flujo sanguíneo</td>
+<td>Ictus isquémico o hemorrágico</td>
+</tr>
+<tr>
+<td>Degenerativa</td>
+<td>Pérdida progresiva neuronal</td>
+<td>Alzheimer, Parkinson</td>
+</tr>
+<tr>
+<td>Desmielinizante</td>
+<td>Daño de mielina</td>
+<td>Esclerosis múltiple</td>
+</tr>
+<tr>
+<td>Convulsiva</td>
+<td>Descargas neuronales anómalas</td>
+<td>Epilepsia</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">7.3</span>Órganos de los sentidos</div><div class="secb"><div class="stitle purple">📋 Sistemas sensoriales</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Visión</div><div class="gv">Retina, nervio óptico y vías visuales.</div></div>
+<div class="gitem"><div class="gl">Audición</div><div class="gv">Oído externo, medio, interno y vía auditiva.</div></div>
+<div class="gitem"><div class="gl">Equilibrio</div><div class="gv">Sistema vestibular y cerebelo.</div></div>
+<div class="gitem"><div class="gl">Sensibilidad</div><div class="gv">Receptores cutáneos, dolor, temperatura y propiocepción.</div></div>
+</div>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U7 Fisiopatología del sistema nervioso y los órganos de los</td>
+<td>5.94 MB</td>
+<td><a href="assets/docs/U7_Fisiopatología_del_sistema_nervioso_y_los_órganos_de_los.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U7 Fisiopatología del sistema nervioso y órganos de los sent</td>
+<td>1.88 MB</td>
+<td><a href="assets/docs/U7_Fisiopatología_del_sistema_nervioso_y_órganos_de_los_sent.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U7 Resumen Órganos de los sentidos</td>
+<td>5.88 MB</td>
+<td><a href="assets/docs/U7_RESUMEN_Órganos_de_los_sentidos.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U7 Síntesis Conceptual</td>
+<td>0.11 MB</td>
+<td><a href="assets/docs/U7_Síntesis_Conceptual.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U7</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">La neurona comunica señales; la glía mantiene soporte y protección.</li><li style="font-size:12px;color:var(--y);font-weight:500">Ictus, epilepsia, Parkinson y Alzheimer expresan mecanismos fisiopatológicos diferentes.</li><li style="font-size:12px;color:var(--y);font-weight:500">Los sentidos convierten estímulos físicos o químicos en señales nerviosas.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U7/13</span><div class="nava"><button class="navb" onclick="xma(5,12)">‹</button><button class="navb" onclick="xmi(7,12)">›</button></div></div></div><div class="unit" id="u7"><div class="hero"><h2>🍽️ <span class="c">U8:</span> Fisiopatología del aparato digestivo</h2><p>Digestión, absorción, motilidad, hígado, páncreas y enfermedades digestivas frecuentes.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 4 temas</span><span class="badge b3">🍽️ U8</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">8.1</span>Función digestiva</div><div class="secb"><div class="stitle purple">📌 Etapas</div>
+<div class="cbody">
+<div class="dia">
+<div class="dstep"><span class="arr">→</span>Ingesta y masticación.</div>
+<div class="dstep"><span class="arr">→</span>Digestión mecánica y química.</div>
+<div class="dstep"><span class="arr">→</span>Absorción de nutrientes.</div>
+<div class="dstep"><span class="arr">→</span>Motilidad y tránsito intestinal.</div>
+<div class="dstep"><span class="arr">→</span>Eliminación de residuos.</div>
+</div>
+</div><div class="stitle"> Órganos principales</div>
+<div class="cbody">
+<ul>
+<li>Tubo digestivo: boca, esófago, estómago, intestino delgado, colon y recto.</li>
+<li>Órganos anexos: hígado, vesícula biliar y páncreas.</li>
+</ul>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">8.2</span>Alteraciones digestivas</div><div class="secb"><div class="stitle purple">📊 Mecanismos</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Mecanismo</th>
+<th>Descripción</th>
+<th>Ejemplos</th>
+</tr>
+<tr>
+<td>Inflamatorio</td>
+<td>Daño de mucosa o pared</td>
+<td>Gastritis, colitis</td>
+</tr>
+<tr>
+<td>Obstructivo</td>
+<td>Bloqueo del tránsito</td>
+<td>Íleo, tumores</td>
+</tr>
+<tr>
+<td>Malabsortivo</td>
+<td>Fallo de absorción</td>
+<td>Celiaquía, insuficiencia pancreática</td>
+</tr>
+<tr>
+<td>Hepatobiliar</td>
+<td>Alteración de bilis o hepatocitos</td>
+<td>Hepatitis, colelitiasis</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">8.3</span>Patologías frecuentes</div><div class="secb"><div class="stitle purple">📋 Ejemplos clave</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Reflujo gastroesofágico</div><div class="gv">Paso de contenido ácido al esófago.</div></div>
+<div class="gitem"><div class="gl">Úlcera péptica</div><div class="gv">Lesión de mucosa gástrica o duodenal.</div></div>
+<div class="gitem"><div class="gl">Hepatitis</div><div class="gv">Inflamación hepática infecciosa, tóxica o autoinmune.</div></div>
+<div class="gitem"><div class="gl">Pancreatitis</div><div class="gv">Inflamación pancreática con activación enzimática.</div></div>
+</div>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U8 Fisiopatología del aparato digestivo</td>
+<td>3.17 MB</td>
+<td><a href="assets/docs/U8_Fisiopatología_del_aparato_digestivo.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U8 Resumen Fisiopatología del aparato digestivo</td>
+<td>0.11 MB</td>
+<td><a href="assets/docs/U8_RESUMEN_Fisiopatología_del_aparato_digestivo.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U8</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Digestión y absorción dependen de motilidad, secreciones y superficie intestinal.</li><li style="font-size:12px;color:var(--y);font-weight:500">Malabsorción causa déficit nutricional aunque la ingesta sea adecuada.</li><li style="font-size:12px;color:var(--y);font-weight:500">Hígado y páncreas son órganos clave para metabolismo y digestión.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U8/13</span><div class="nava"><button class="navb" onclick="xma(6,12)">‹</button><button class="navb" onclick="xmi(8,12)">›</button></div></div></div><div class="unit" id="u8"><div class="hero"><h2>💧 <span class="c">U9:</span> Fisiopatología del sistema urinario</h2><p>Nefrona, filtración, equilibrio hidroelectrolítico, insuficiencia renal e infecciones urinarias.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 4 temas</span><span class="badge b3">💧 U9</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">9.1</span>Función renal</div><div class="secb"><div class="stitle"> Nefrona</div>
+<div class="cbody">
+<ul>
+<li>La nefrona es la unidad funcional del riñón.</li>
+<li>Filtración glomerular, reabsorción tubular y secreción tubular forman la orina.</li>
+<li>El riñón regula agua, electrolitos, pH, presión arterial y eliminación de desechos.</li>
+</ul>
+</div><div class="stitle purple">📋 Hormonas renales</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Renina</div><div class="gv">Participa en regulación de presión arterial.</div></div>
+<div class="gitem"><div class="gl">Eritropoyetina</div><div class="gv">Estimula producción de eritrocitos.</div></div>
+<div class="gitem"><div class="gl">Calcitriol</div><div class="gv">Forma activa de vitamina D.</div></div>
+<div class="gitem"><div class="gl">ADH/Aldosterona</div><div class="gv">Regulan agua y sodio sobre túbulos renales.</div></div>
+</div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">9.2</span>Alteraciones urinarias</div><div class="secb"><div class="stitle purple">📊 Patologías</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Trastorno</th>
+<th>Mecanismo</th>
+<th>Manifestaciones</th>
+</tr>
+<tr>
+<td>Insuficiencia renal aguda</td>
+<td>Deterioro rápido de función renal</td>
+<td>Oliguria, retención de productos nitrogenados</td>
+</tr>
+<tr>
+<td>Enfermedad renal crónica</td>
+<td>Pérdida progresiva e irreversible</td>
+<td>Anemia, hipertensión, alteraciones óseas</td>
+</tr>
+<tr>
+<td>Glomerulonefritis</td>
+<td>Inflamación glomerular</td>
+<td>Hematuria, proteinuria</td>
+</tr>
+<tr>
+<td>Infección urinaria</td>
+<td>Colonización bacteriana</td>
+<td>Disuria, polaquiuria, fiebre si asciende</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">9.3</span>Desequilibrios</div><div class="secb"><div class="stitle"> Consecuencias</div>
+<div class="cbody">
+<ul>
+<li>El fallo renal altera volumen, electrolitos, equilibrio ácido-base y eliminación de toxinas.</li>
+<li>La proteinuria, hematuria y cambios en diuresis orientan hacia daño renal o urinario.</li>
+</ul>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U9 Fisiopatología del sistema urinario</td>
+<td>1.68 MB</td>
+<td><a href="assets/docs/U9_Fisiopatología_del_sistema_urinario.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U9 Resumen Fisiopatología del sistema urinario</td>
+<td>0.1 MB</td>
+<td><a href="assets/docs/U9_RESUMEN_Fisiopatología_del_sistema_urinario.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U9</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">La nefrona filtra, reabsorbe y secreta para formar orina.</li><li style="font-size:12px;color:var(--y);font-weight:500">El riñón regula presión arterial, pH, agua, electrolitos y eritropoyesis.</li><li style="font-size:12px;color:var(--y);font-weight:500">Insuficiencia renal aguda es rápida; crónica es progresiva e irreversible.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U9/13</span><div class="nava"><button class="navb" onclick="xma(7,12)">‹</button><button class="navb" onclick="xmi(9,12)">›</button></div></div></div><div class="unit" id="u9"><div class="hero"><h2>❤️ <span class="c">U10:</span> Sistema cardiocirculatorio</h2><p>Anatomofisiología cardiovascular, presión arterial, insuficiencia cardiaca, arritmias y enfermedad vascular.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 4 temas</span><span class="badge b3">❤️ U10</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">10.1</span>Función cardiovascular</div><div class="secb"><div class="stitle"> Componentes</div>
+<div class="cbody">
+<ul>
+<li>El corazón impulsa sangre mediante ciclos de sístole y diástole.</li>
+<li>Arterias distribuyen sangre a presión; venas devuelven sangre al corazón.</li>
+<li>Capilares permiten intercambio de gases, nutrientes y desechos.</li>
+</ul>
+</div><div class="stitle purple">📋 Determinantes</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Gasto cardíaco</div><div class="gv">Frecuencia cardíaca x volumen sistólico.</div></div>
+<div class="gitem"><div class="gl">Presión arterial</div><div class="gv">Depende de gasto cardíaco y resistencia periférica.</div></div>
+<div class="gitem"><div class="gl">Retorno venoso</div><div class="gv">Condiciona llenado cardíaco.</div></div>
+<div class="gitem"><div class="gl">Perfusión tisular</div><div class="gv">Aporte sanguíneo adecuado a tejidos.</div></div>
+</div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">10.2</span>Patología cardiaca</div><div class="secb"><div class="stitle purple">📊 Trastornos</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Trastorno</th>
+<th>Mecanismo</th>
+<th>Consecuencia</th>
+</tr>
+<tr>
+<td>Insuficiencia cardiaca</td>
+<td>El corazón no bombea suficiente sangre</td>
+<td>Congestión, disnea, edema</td>
+</tr>
+<tr>
+<td>Cardiopatía isquémica</td>
+<td>Déficit de flujo coronario</td>
+<td>Angina, infarto</td>
+</tr>
+<tr>
+<td>Arritmia</td>
+<td>Alteración del ritmo</td>
+<td>Palpitaciones, síncope, bajo gasto</td>
+</tr>
+<tr>
+<td>Valvulopatía</td>
+<td>Estenosis o insuficiencia valvular</td>
+<td>Sobrecarga de cavidades</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">10.3</span>Patología vascular</div><div class="secb"><div class="stitle"> Vasos sanguíneos</div>
+<div class="cbody">
+<ul>
+<li>La aterosclerosis estrecha arterias por placas lipídicas e inflamatorias.</li>
+<li>La hipertensión mantenida daña vasos, corazón, riñón y cerebro.</li>
+<li>Trombosis y embolia pueden interrumpir el flujo y producir isquemia.</li>
+</ul>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U10 Anatomofisiología cardiocirculatoria Reconocimiento de t</td>
+<td>2.1 MB</td>
+<td><a href="assets/docs/U10_Anatomofisiología_cardiocirculatoria_Reconocimiento_de_t.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+<tr>
+<td>U10 Resumen Anatomofisiología cardiocirculatoria. Reconocimi</td>
+<td>0.1 MB</td>
+<td><a href="assets/docs/U10_RESUMEN_Anatomofisiología_cardiocirculatoria._Reconocimi.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U10</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Gasto cardíaco = frecuencia cardíaca x volumen sistólico.</li><li style="font-size:12px;color:var(--y);font-weight:500">Insuficiencia cardiaca produce bajo gasto y/o congestión.</li><li style="font-size:12px;color:var(--y);font-weight:500">Aterosclerosis, hipertensión y trombosis son ejes de enfermedad vascular.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U10/13</span><div class="nava"><button class="navb" onclick="xma(8,12)">‹</button><button class="navb" onclick="xmi(10,12)">›</button></div></div></div><div class="unit" id="u10"><div class="hero"><h2>⚖️ <span class="c">U11:</span> Trastornos endocrino-metabólicos</h2><p>Hormonas, glucosa, lípidos, diabetes, tiroides y alteraciones metabólicas.</p>
+<div class="badges"><span class="badge b1">📖 3 secciones</span><span class="badge b2">📄 5 temas</span><span class="badge b3">⚖️ U11</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">11.1</span>Sistema endocrino</div><div class="secb"><div class="stitle"> Principios</div>
+<div class="cbody">
+<ul>
+<li>Las hormonas son mensajeros químicos que regulan metabolismo, crecimiento, reproducción y equilibrio interno.</li>
+<li>Actúan sobre órganos diana con receptores específicos.</li>
+<li>La regulación suele operar por retroalimentación negativa.</li>
+</ul>
+</div><div class="stitle purple">📋 Ejes hormonales</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Hipotálamo-hipófisis</div><div class="gv">Control central de múltiples glándulas.</div></div>
+<div class="gitem"><div class="gl">Tiroides</div><div class="gv">Regula metabolismo basal.</div></div>
+<div class="gitem"><div class="gl">Páncreas endocrino</div><div class="gv">Regula glucemia con insulina y glucagón.</div></div>
+<div class="gitem"><div class="gl">Suprarrenales</div><div class="gv">Cortisol, aldosterona y catecolaminas.</div></div>
+</div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">11.2</span>Metabolismo de la glucosa</div><div class="secb"><div class="stitle"> Diabetes mellitus</div>
+<div class="cbody">
+<ul>
+<li>La diabetes se caracteriza por hiperglucemia crónica.</li>
+<li>Tipo 1: déficit absoluto de insulina por destrucción beta pancreática.</li>
+<li>Tipo 2: resistencia a insulina y fallo progresivo de secreción.</li>
+<li>Complicaciones: vasculares, renales, neurológicas, oculares y cardiovasculares.</li>
+</ul>
+</div><div class="stitle purple">📊 Control glucémico</div>
+<div class="cbody">
+<div class="tbl"><table>
+<tr>
+<th>Hormona</th>
+<th>Efecto</th>
+<th>Situación</th>
+</tr>
+<tr>
+<td>Insulina</td>
+<td>Disminuye glucemia</td>
+<td>Después de ingesta</td>
+</tr>
+<tr>
+<td>Glucagón</td>
+<td>Aumenta glucemia</td>
+<td>Ayuno</td>
+</tr>
+<tr>
+<td>Cortisol/adrenalina</td>
+<td>Aumentan disponibilidad energética</td>
+<td>Estrés</td>
+</tr>
+</table></div>
+</div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">11.3</span>Tiroides y lípidos</div><div class="secb"><div class="stitle purple">📋 Alteraciones</div>
+<div class="cbody">
+<div class="grid2">
+<div class="gitem"><div class="gl">Hipotiroidismo</div><div class="gv">Metabolismo lento, cansancio, aumento de peso, intolerancia al frío.</div></div>
+<div class="gitem"><div class="gl">Hipertiroidismo</div><div class="gv">Metabolismo aumentado, pérdida de peso, taquicardia, nerviosismo.</div></div>
+<div class="gitem"><div class="gl">Dislipemia</div><div class="gv">Alteración de colesterol o triglicéridos con riesgo cardiovascular.</div></div>
+<div class="gitem"><div class="gl">Síndrome metabólico</div><div class="gv">Obesidad central, resistencia a insulina, HTA y dislipemia.</div></div>
+</div>
+</div></div></div><div class="secc docs"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📎</span>Documentos fuente</div><div class="secb"><div class="stitle purple">📚 PDFs usados</div><div class="cbody"><div class="tbl"><table>
+<tr>
+<th>Documento</th>
+<th>Tamaño</th>
+<th>Abrir</th>
+</tr>
+<tr>
+<td>U11 Resumen Reconocimiento de los trastornos endocrino-metab</td>
+<td>0.1 MB</td>
+<td><a href="assets/docs/U11_RESUMEN_Reconocimiento_de_los_trastornos_endocrino-metab.pdf" target="_blank" rel="noopener">PDF</a></td>
+</tr>
+</table></div></div></div></div><div class="secc" style="border-left:3px solid var(--y)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">⭐</span>Puntos Clave</div><div class="secb"><div class="stitle orange">Lo más importante de U11</div><div class="cbody"><ul><li style="font-size:12px;color:var(--y);font-weight:500">Las hormonas regulan funciones a distancia mediante receptores específicos.</li><li style="font-size:12px;color:var(--y);font-weight:500">Diabetes tipo 1 = déficit de insulina; tipo 2 = resistencia a insulina.</li><li style="font-size:12px;color:var(--y);font-weight:500">Dislipemia y síndrome metabólico elevan riesgo cardiovascular.</li></ul></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">U11/13</span><div class="nava"><button class="navb" onclick="xma(9,12)">‹</button><button class="navb" onclick="xmi(11,12)">›</button></div></div></div><div class="unit" id="u11"><div class="hero"><h2>📝 <span class="c">Cuestionario:</span> Fisiopatología</h2><p>Preguntas de práctica con solo la respuesta correcta.</p>
+<div class="badges"><span class="badge b1">✅ 40 preguntas</span><span class="badge b2">📌 Respuesta directa</span><span class="badge b3">📝 Repaso</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">Q.1</span>Preguntas 1-10</div><div class="secb"><div class="stitle purple">📊 Pregunta y respuesta correcta</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr><tr><td>1</td><td>¿Cómo denominamos a las sustancias segregadas a la sangre por glándulas endocrinas y que afectan al comportamiento de otras células del cuerpo humano?</td><td>Hormonas</td></tr><tr><td>2</td><td>¿Cuál de las siguientes hormonas produce un descenso de la glucemia?</td><td>Insulina</td></tr><tr><td>3</td><td>¿Cuál de los siguientes órganos no está implicado en el sistema inmunitario?</td><td>Todos están implicados</td></tr><tr><td>4</td><td>¿Cuántos huesos forman parte de la columna vertebral?</td><td>33</td></tr><tr><td>5</td><td>¿Qué cámaras (o cavidades) reciben la sangre desde el exterior del corazón?</td><td>Aurículas</td></tr><tr><td>6</td><td>¿Qué nombre recibe el cuadro clínico caracterizado por atrofia muscular, pérdida progresiva de grasa, astenia, anorexia y anemia acompañado de una elevada pérdida de peso?</td><td>Caquexia</td></tr><tr><td>7</td><td>¿Qué órgano musculoso bombea la sangre produciendo la principal fuerza implicada en su movimiento a través del cuerpo?</td><td>Corazón</td></tr><tr><td>8</td><td>¿Qué secreción es producida por el hígado?</td><td>Bilis</td></tr><tr><td>9</td><td>¿Qué trastorno alimenticio se caracteriza por la ingesta exagerada de agua con el objetivo de saciarse y evitar así la sensación de hambre por ayuno?</td><td>Potomanía</td></tr><tr><td>10</td><td>¿Qué volumen pulmonar es el que se puede inspirar a partir del volumen corriente mediante una inspiración forzada?</td><td>Volumen de reserva inspiratorio</td></tr></table></div></div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">Q.2</span>Preguntas 11-20</div><div class="secb"><div class="stitle purple">📊 Pregunta y respuesta correcta</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr><tr><td>11</td><td>Adquisición de material genético por la acción de virus.</td><td>Transducción</td></tr><tr><td>12</td><td>Aplicación de radiaciones ionizantes para causar la muerte de las células tumorales.</td><td>Radioterapia</td></tr><tr><td>13</td><td>Aumento de la cantidad de células de un tejido, produciéndose también un aumento del tamaño del órgano.</td><td>Hiperplasia</td></tr><tr><td>14</td><td>Bacterias que soportan temperaturas que rondan los 50-80 ºC, pudiendo incluso multiplicarse a dichas temperaturas.</td><td>Bacterias termófilas</td></tr><tr><td>15</td><td>Bolo alimenticio parcialmente digerido tras su paso por el estómago.</td><td>Quimo</td></tr><tr><td>16</td><td>Cordón nervioso que parte de la base del encéfalo y se extiende por la espalda protegida por la columna vertebral.</td><td>Médula espinal</td></tr><tr><td>17</td><td>Cuando una enfermedad dura tres meses o más, se dice que es de tipo.</td><td>Crónico</td></tr><tr><td>18</td><td>El proceso por el que el aire es expulsado de los pulmones al aumentar la presión en su interior por el movimiento de los músculos recibe el nombre de.</td><td>Espiración</td></tr><tr><td>19</td><td>El SIDA está causado por.</td><td>El virus del VIH</td></tr><tr><td>20</td><td>Inflamación de las meninges por la invasión de microorganismos.</td><td>Meningitis infecciosa</td></tr></table></div></div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">Q.3</span>Preguntas 21-30</div><div class="secb"><div class="stitle purple">📊 Pregunta y respuesta correcta</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr><tr><td>21</td><td>Inmunidad adquirida cuando sistema inmunitario entra en contacto con un antígeno y desarrolla anticuerpos de por sí mismo para combatir la enfermedad.</td><td>Inmunidad activa</td></tr><tr><td>22</td><td>La muerte celular programada de las células se denomina.</td><td>Apoptosis</td></tr><tr><td>23</td><td>La sed excesiva, producida en la mayoría de los casos por la eliminación excesiva de líquidos corporales, se conoce como.</td><td>Polidipsia</td></tr><tr><td>24</td><td>La unidad básica de filtración de los riñones es.</td><td>La nefrona</td></tr><tr><td>25</td><td>Las bacterias mesófilas tienen una temperatura óptima de.</td><td>25-45 ºC</td></tr><tr><td>26</td><td>Las moléculas que forman parte de los seres vivos se denominan.</td><td>Biomoléculas</td></tr><tr><td>27</td><td>Los gliomas se forman partir de.</td><td>Células de la glía</td></tr><tr><td>28</td><td>Mecanismo de muerte programada de la célula, que permite que la célula sea eliminada cuando ha habido en una lesión en procesos clave de su fisiología.</td><td>Apoptosis</td></tr><tr><td>29</td><td>Movimiento que induce al aire a entrar en los pulmones atravesando las vías respiratorias superiores hasta llegar a los alveolos.</td><td>Inspiración</td></tr><tr><td>30</td><td>Neoplasias en las que se forman tumores localizados, bien empaquetados y que no tienen capacidad de invadir otros tejidos.</td><td>Neoplasia benigna</td></tr></table></div></div></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">Q.4</span>Preguntas 31-40</div><div class="secb"><div class="stitle purple">📊 Pregunta y respuesta correcta</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr><tr><td>31</td><td>Neutrófilos, eosinófilos y basófilos son.</td><td>Todas las anteriores son ciertas</td></tr><tr><td>32</td><td>Parte del sistema inmunitario que constituye la primera línea de defensa ante las amenazas.</td><td>Inmunidad natural</td></tr><tr><td>33</td><td>Plano imaginario que divide el cuerpo de arriba abajo y de un lado a otro, dividiéndolo en una parte ventral y otra dorsal.</td><td>A y B son correctas</td></tr><tr><td>34</td><td>Presencia de proteínas en la orina, en cantidades superiores a las normales.</td><td>Proteinuria</td></tr><tr><td>35</td><td>Principal órgano implicado en la fonación, formado por una serie de cartílagos que permiten la apertura o cierre del paso a las vías respiratorias inferiores.</td><td>Laringe</td></tr><tr><td>36</td><td>Receptores sensoriales especializados en causar impulsos nerviosos cuando se unen a sustancias químicas.</td><td>Quimiorreceptores</td></tr><tr><td>37</td><td>Sustancias que inhiben una o varias etapas del ciclo de multiplicación viral dentro de las células huésped.</td><td>Antiviral</td></tr><tr><td>38</td><td>Tipo de tejido que encontramos recubriendo las superficies del cuerpo, tanto las internas como las externas.</td><td>Tejido epitelial</td></tr><tr><td>39</td><td>Última porción del tubo digestivo en la que se reabsorbe una gran parte del agua y electrolitos, y el material no digerido se compacta para formar las heces.</td><td>Intestino grueso</td></tr><tr><td>40</td><td>Unidad básica de filtración de los riñones, que está formada por los glomérulos, la cápsula de Bowman y un túbulo contorneado.</td><td>Nefrona</td></tr></table></div></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot "></div></div><span style="font-size:10px;color:var(--t2)">Cuestionario/13</span><div class="nava"><button class="navb" onclick="xma(10,12)">‹</button><button class="navb" onclick="xmi(12,12)">›</button></div></div></div><div class="unit" id="u12"><div class="hero"><h2>📚 <span class="c">Directos:</span> clases y repasos</h2><p>Diapositivas generales recibidas como apoyo transversal de la asignatura.</p>
+<div class="badges"><span class="badge b1">🎞️ 5 directos</span><span class="badge b2">📎 PDF fuente</span><span class="badge b3">📚 Repaso</span></div></div><div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📚</span>Documentos de directos</div><div class="secb"><div class="stitle purple">📎 PDFs</div><div class="cbody"><div class="tbl"><table><tr><th>Documento</th><th>Tamaño</th><th>Abrir</th></tr><tr><td>Diapositivas del directo jueves 16 de abril 2026</td><td>5.77 MB</td><td><a href="assets/docs/Diapositivas_del_directo_jueves_16_de_abril_2026.pdf" target="_blank" rel="noopener">PDF</a></td></tr><tr><td>Diapositivas del directo miercoles 5 de noviembre 2025</td><td>9.69 MB</td><td><a href="assets/docs/Diapositivas_del_directo_miercoles_5_de_noviembre_2025.pdf" target="_blank" rel="noopener">PDF</a></td></tr><tr><td>Diapositivas del directo miércoles 04 de marzo 2026</td><td>2.51 MB</td><td><a href="assets/docs/Diapositivas_del_directo_miércoles_04_de_marzo_2026.pdf" target="_blank" rel="noopener">PDF</a></td></tr><tr><td>Diapositivas del directo miércoles 3 de diciembre 2025</td><td>5.68 MB</td><td><a href="assets/docs/Diapositivas_del_directo_miércoles_3_de_diciembre_2025.pdf" target="_blank" rel="noopener">PDF</a></td></tr><tr><td>Diapositivas del directo miércoles 8 de octubre de 2025</td><td>4.28 MB</td><td><a href="assets/docs/Diapositivas_del_directo_miércoles_8_de_octubre_de_2025.pdf" target="_blank" rel="noopener">PDF</a></td></tr></table></div></div></div></div><div class="pwrap"><div class="pbar"><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div><div class="pdot a"></div></div><span style="font-size:10px;color:var(--t2)">Directos/13</span><div class="nava"><button class="navb" onclick="xma(11,12)">‹</button><button class="navb" onclick="xmi(13,12)">›</button></div></div></div></div><button class="st" id="st" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button><script>let cu=0;
+function x(i){let u=document.getElementById('u'+i);let b=document.querySelectorAll('.nav-btn');document.querySelectorAll('.unit').forEach(e=>e.classList.remove('active'));b.forEach(e=>e.classList.remove('active'));if(u)u.classList.add('active');if(b[i])b[i].classList.add('active');cu=i;window.scrollTo({top:0,behavior:'smooth'});}
+function xma(i,m){if(i>=0)x(i)}function xmi(i,m){if(i<=m)x(i)}
+function su(q){q=q.toLowerCase().trim();if(!q){x(cu);return;}document.querySelectorAll('.unit').forEach((u,i)=>{let m=u.textContent.toLowerCase().includes(q);u.classList.toggle('active',m);let b=document.querySelectorAll('.nav-btn');if(b[i])b[i].classList.toggle('active',m);});}
+function tsec(el){let b=el.nextElementSibling;if(!b)return;b.classList.toggle('open');el.querySelector('.arrow').classList.toggle('o',b.classList.contains('open'));}
+window.addEventListener('scroll',()=>{document.getElementById('st').classList.toggle('v',window.scrollY>300)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();x(Math.min(cu+1,12));}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();x(Math.max(cu-1,0));}});
+let tx=0;document.addEventListener('touchstart',e=>{tx=e.changedTouches[0].screenX});document.addEventListener('touchend',e=>{if(e.target.tagName==='INPUT')return;let d=e.changedTouches[0].screenX-tx;if(Math.abs(d)>80)x(Math.max(0,Math.min(12,cu-(d>0?1:-1))));});</script></body></html>
