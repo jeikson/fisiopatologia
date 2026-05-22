@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "build" / "manifest_unique.json"
+TEXTS_DIR = ROOT / "build" / "texts"
 OUT = ROOT / "index.html"
 
 
@@ -659,10 +660,70 @@ def docs_section(unit_code: str) -> str:
     return "\n".join(html_rows)
 
 
+def extract_intro(pdf_key: str) -> str:
+    """Extract introduction text from a PDF text file."""
+    if not pdf_key:
+        return ""
+    txt_path = TEXTS_DIR / f"{pdf_key}.txt"
+    if not txt_path.exists():
+        return ""
+    text = txt_path.read_text("utf-8", errors="replace")
+    # Find introduction section
+    m = re.search(r"(?:Introducci[óo]n|Introducción)(.*?)(?=\n\s*(?:\d+\.\d+|\d+\.|Al finalizar|$))", text, re.DOTALL)
+    if m:
+        intro = m.group(1).strip()
+        intro = re.sub(r"[^\S\n]{3,}", " ", intro)
+        intro = re.sub(r"\n{2,}", "\n\n", intro)
+        return " ".join(intro.split()[:150])
+    return ""
+
+
+def extract_sections_text(pdf_key: str) -> list[tuple[str, str]]:
+    """Extract numbered sections with their content from a PDF."""
+    if not pdf_key:
+        return []
+    txt_path = TEXTS_DIR / f"{pdf_key}.txt"
+    if not txt_path.exists():
+        return []
+    text = txt_path.read_text("utf-8", errors="replace")
+    sections = []
+    pattern = r"(\d+\.\d+(?:\.\d+)?)\.?\s*\n\s*([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑáéíóúñ\s,;:()]+?)(?=\n)"
+    matches = list(re.finditer(pattern, text))
+    for i, m in enumerate(matches):
+        num = m.group(1)
+        title = m.group(2).strip()
+        start = m.end()
+        end = matches[i+1].start() if i+1 < len(matches) else len(text)
+        content = text[start:end].strip()
+        content = re.sub(r"[^\S\n]{3,}", " ", content)
+        content = re.sub(r"\n{2,}", "\n\n", content)
+        if len(content) > 1500:
+            content = content[:1500] + "..."
+        if len(title) > 5 and len(title) < 100 and len(content) > 50:
+            sections.append((num, title, content))
+    return sections[:12]
+
+
 def build() -> str:
     total = len(UNITS) + 2
     quiz_index = len(UNITS)
     last = total - 1
+    
+    # Map unit codes to their main PDF file for text extraction
+    PDF_KEYS = {
+        "U1": "U1_Reconocimiento_de_la_estructura_y_organización_general_de",
+        "U2": "U2_Identificación_del_proceso_de_desarrollo_de_la_enfermedad",
+        "U3": "U3_Reconocimiento_de_los_trastornos_del_sistema_inmunitario",
+        "U4": "U4_La_infección._Principales_enfermedades_infecciosas",
+        "U5": "U5_Identificación_del_proceso_de_desarrollo_tumoral",
+        "U6": "U6_Fisiopatología_del_aparato_respiratorio",
+        "U7": "U7_Fisiopatología_del_sistema_nervioso_y_los_órg",
+        "U8": "U8_Fisiopatología_del_aparato_digestivo",
+        "U9": "U9_Fisiopatología_del_sistema_urinario",
+        "U10": "U10_Anatomofisiología_cardiocirculatoria_Reconocimiento_de_t",
+        "U11": "",  # No main PDF for U11
+    }
+    
     nav = []
     for i, unit in enumerate(UNITS):
         title = unit["title"][:34] + ("…" if len(unit["title"]) > 34 else "")
@@ -677,7 +738,7 @@ def build() -> str:
         topic_count = sum(len(s["content"]) for s in sections)
         body.append(f'<div class="unit{active}" id="u{i}">')
         body.append(f'''<div class="hero"><h2>{unit["emoji"]} <span class="c">{unit["code"]}:</span> {esc(unit["title"])}</h2><p>{esc(unit["desc"])}</p>
-<div class="badges"><span class="badge b1">📖 {len(sections)} secciones</span><span class="badge b2">📄 {topic_count} temas</span><span class="badge b3">{unit["emoji"]} {unit["code"]}</span></div></div>''')
+<div class="badges"><span class="badge b1">📖 {len(sections)} secciones</span><span class="badge b2">📄 {topic_count} temas</span><span class="badge b3">🧬 {unit["code"]}</span></div></div>''')
         for section in sections:
             body.append(f'<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">{esc(section["num"])}</span>{esc(section["title"])}</div><div class="secb">')
             for title, kind, data in section["content"]:
@@ -688,6 +749,20 @@ def build() -> str:
         for kp in unit["key"]:
             body.append(f'<li style="font-size:12px;color:var(--y);font-weight:500">{esc(kp)}</li>')
         body.append("</ul></div></div></div>")
+        
+        # Add extra content from PDF introduction
+        pdf_key = PDF_KEYS.get(unit["code"], "")
+        intro = extract_intro(pdf_key)
+        if intro:
+            body.append(f'<div class="secc" style="border-left:3px solid var(--b)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📖</span>Ampliación de contenido</div><div class="secb"><div class="stitle purple">📖 Introducción de la unidad</div><div class="cbody"><p>{esc(intro)}</p></div></div></div>')
+        
+        # Add extra sections from PDF
+        extra_sections = extract_sections_text(pdf_key)
+        if extra_sections:
+            for snum, stitle, scontent in extra_sections[:6]:
+                cp = scontent.replace("\n\n", "</p><p>").replace("\n", " ")
+                body.append(f'<div class="secc" style="border-left:3px solid var(--b)"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">{esc(snum)}</span>{esc(stitle[:70])}</div><div class="secb"><div class="cbody"><p>{esc(cp[:1800])}</p></div></div></div>')
+        
         body.append('<div class="pwrap"><div class="pbar">')
         for p in range(total):
             body.append(f'<div class="pdot {"a" if p <= i else ""}"></div>')
